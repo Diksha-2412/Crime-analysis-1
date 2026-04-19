@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Women Safety | महिला सुरक्षा – CACSIS{% endblock %}
+{% block page_title %}Women Safety Analysis | महिला सुरक्षा विश्लेषण{% endblock %}
+
+{% block content %}
+<!-- HERO -->
+<div class="women-hero">
+  <h1>Women Safety Analysis</h1>
+  <div style="font-size:0.88rem;color:var(--text-dim);margin-top:4px;">महिला सुरक्षा विश्लेषण</div>
+  <p style="font-size:0.85rem;color:var(--text-muted);margin-top:10px;max-width:680px;">
+    Focused analysis of crimes specifically targeting women — Sexual Assault, Domestic Violence, Kidnapping and more. Data-driven insights to support policy and awareness.
+  </p>
+  <div style="margin-top:14px;font-size:0.8rem;color:var(--rose);font-weight:600;">
+    ⚠️ इस अनुभाग में महिलाओं के विरुद्ध विशिष्ट अपराधों का विश्लेषण किया गया है।
+  </div>
+</div>
+
+<!-- KPI CARDS -->
+<div class="kpi-grid mb-20" style="grid-template-columns:repeat(4,1fr)">
+  <div class="kpi-card rose">
+    <div class="kpi-icon">📂</div>
+    <div class="kpi-value" id="wkpiTotal">—</div>
+    <div class="kpi-label-en">Crimes Against Women</div><div class="kpi-label-hi">महिला अपराध (विशिष्ट)</div>
+  </div>
+  <div class="kpi-card blue">
+    <div class="kpi-icon">📊</div>
+    <div class="kpi-value" id="wkpiRate">—</div>
+    <div class="kpi-label-en">% of Total Crimes</div><div class="kpi-label-hi">कुल अपराध का %</div>
+  </div>
+  <div class="kpi-card amber">
+    <div class="kpi-icon">🏙️</div>
+    <div class="kpi-value" id="wkpiTopCity" style="font-size:1rem;">—</div>
+    <div class="kpi-label-en">Highest Risk City</div><div class="kpi-label-hi">सर्वाधिक जोखिम वाला शहर</div>
+  </div>
+  <div class="kpi-card green">
+    <div class="kpi-icon">🔐</div>
+    <div class="kpi-value" id="wkpiClosure">—</div>
+    <div class="kpi-label-en">Case Closure Rate</div><div class="kpi-label-hi">मामला समापन दर</div>
+  </div>
+</div>
+
+<!-- CITY FILTER -->
+<div class="filter-bar mb-20">
+  <div class="filter-group">
+    <label class="filter-label">Filter by City / शहर</label>
+    <select class="filter-select" id="wCityFilter">
+      <option value="All">All Cities / सभी शहर</option>
+    </select>
+  </div>
+  <button class="filter-btn" id="wApplyFilter">Apply / लागू करें</button>
+  <button class="filter-btn" id="wResetFilter" style="background:var(--surface);border:1px solid var(--border);color:var(--text-muted);">Reset / रीसेट</button>
+</div>
+
+<!-- SPECIFIC CRIMES HIGHLIGHT -->
+<div class="section-title">Specific Crimes Against Women <span class="hi-label">महिलाओं के विरुद्ध विशिष्ट अपराध</span></div>
+<div class="crime-highlight-grid mb-20" id="crimeHighlights">
+  <div class="crime-highlight"><div class="ch-icon">🚨</div><div class="ch-name">SEXUAL ASSAULT</div><div class="ch-name-hi">यौन उत्पीड़न</div><div class="ch-count" id="ch_sexual">—</div></div>
+  <div class="crime-highlight"><div class="ch-icon">🏠</div><div class="ch-name">DOMESTIC VIOLENCE</div><div class="ch-name-hi">घरेलू हिंसा</div><div class="ch-count" id="ch_domestic">—</div></div>
+  <div class="crime-highlight"><div class="ch-icon">⛓️</div><div class="ch-name">KIDNAPPING</div><div class="ch-name-hi">अपहरण</div><div class="ch-count" id="ch_kidnap">—</div></div>
+  <div class="crime-highlight"><div class="ch-icon">💊</div><div class="ch-name">ROBBERY</div><div class="ch-name-hi">डकैती / लूट</div><div class="ch-count" id="ch_robbery">—</div></div>
+  <div class="crime-highlight"><div class="ch-icon">👊</div><div class="ch-name">ASSAULT</div><div class="ch-name-hi">हमला</div><div class="ch-count" id="ch_assault">—</div></div>
+  <div class="crime-highlight"><div class="ch-icon">💔</div><div class="ch-name">HOMICIDE</div><div class="ch-name-hi">हत्या</div><div class="ch-count" id="ch_homicide">—</div></div>
+</div>
+
+<!-- ROW 1: Pie + Crime Breakdown Bar -->
+<div class="row-2 mb-20">
+  <div class="card">
+    <div class="card-header">
+      <div><div class="card-title">Women Crimes vs. Overall</div><div class="card-title-hi">महिला अपराध बनाम कुल अपराध</div></div>
+      <span class="tag rose">Pie Chart</span>
+    </div>
+    <div class="chart-wrap" style="height:280px"><canvas id="womenPieChart"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div><div class="card-title">Crime Type Breakdown</div><div class="card-title-hi">अपराध प्रकार विवरण</div></div>
+      <span class="tag rose">Bar Chart</span>
+    </div>
+    <div class="chart-wrap" style="height:280px"><canvas id="wBreakdownChart"></canvas></div>
+  </div>
+</div>
+
+<!-- ROW 2: Year Trend + City Comparison -->
+<div class="row-2 mb-20">
+  <div class="card">
+    <div class="card-header">
+      <div><div class="card-title">Year-wise Trend</div><div class="card-title-hi">वार्षिक रुझान</div></div>
+      <span class="tag violet">Line Chart</span>
+    </div>
+    <div class="chart-wrap" style="height:260px"><canvas id="wTrendChart"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div><div class="card-title">Top 10 Cities by Risk</div><div class="card-title-hi">जोखिम वाले शीर्ष 10 शहर</div></div>
+      <span class="tag amber">Horizontal Bar</span>
+    </div>
+    <div class="chart-wrap" style="height:260px"><canvas id="wCityChart"></canvas></div>
+  </div>
+</div>
+
+<!-- ROW 3: Victim Age + Specific Crime Trends -->
+<div class="row-2 mb-20">
+  <div class="card">
+    <div class="card-header">
+      <div><div class="card-title">Victim Age Groups</div><div class="card-title-hi">पीड़ित आयु वर्ग</div></div>
+      <span class="tag blue">Donut</span>
+    </div>
+    <div class="chart-wrap" style="height:250px"><canvas id="wAgeChart"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div><div class="card-title">Specific Crimes Year Trend</div><div class="card-title-hi">विशिष्ट अपराध वार्षिक रुझान</div></div>
+      <span class="tag rose">Multi-Line</span>
+    </div>
+    <div class="chart-wrap" style="height:250px"><canvas id="wSpecificTrendChart"></canvas></div>
+  </div>
+</div>
+
+<!-- SAFETY ADVICE -->
+<div class="card">
+  <div class="card-header">
+    <div><div class="card-title">Safety Guidelines for Women</div><div class="card-title-hi">महिलाओं के लिए सुरक्षा दिशानिर्देश</div></div>
+    <span class="tag rose">Advisory</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:8px;">
+    <div style="background:var(--rose-dim);border:1px solid rgba(244,63,94,0.15);border-radius:8px;padding:14px;">
+      <div style="font-size:1.2rem;margin-bottom:6px;">📱</div>
+      <div style="font-size:0.82rem;font-weight:700;color:var(--text);">Save Emergency Numbers</div>
+      <div style="font-size:0.72rem;color:var(--text-dim);margin-top:4px;">Keep 112 & 1091 saved on speed dial. / 112 और 1091 को स्पीड डायल पर सेव करें।</div>
+    </div>
+    <div style="background:var(--blue-dim);border:1px solid rgba(59,130,246,0.15);border-radius:8px;padding:14px;">
+      <div style="font-size:1.2rem;margin-bottom:6px;">📍</div>
+      <div style="font-size:0.82rem;font-weight:700;color:var(--text);">Share Live Location</div>
+      <div style="font-size:0.72rem;color:var(--text-dim);margin-top:4px;">Always share location with a trusted person when travelling. / यात्रा के दौरान लाइव लोकेशन शेयर करें।</div>
+    </div>
+    <div style="background:var(--green-dim);border:1px solid rgba(16,185,129,0.15);border-radius:8px;padding:14px;">
+      <div style="font-size:1.2rem;margin-bottom:6px;">🚓</div>
+      <div style="font-size:0.82rem;font-weight:700;color:var(--text);">Report Immediately</div>
+      <div style="font-size:0.72rem;color:var(--text-dim);margin-top:4px;">Report any suspicious activity to the nearest police station. / किसी भी संदिग्ध गतिविधि की तुरंत रिपोर्ट करें।</div>
+    </div>
+    <div style="background:var(--violet-dim);border:1px solid rgba(139,92,246,0.15);border-radius:8px;padding:14px;">
+      <div style="font-size:1.2rem;margin-bottom:6px;">⚖️</div>
+      <div style="font-size:0.82rem;font-weight:700;color:var(--text);">Know Your Rights</div>
+      <div style="font-size:0.72rem;color:var(--text-dim);margin-top:4px;">Understand your legal rights and IPC protections. / अपने कानूनी अधिकार और IPC सुरक्षा जानें।</div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static',filename='js/women.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}CACSIS – Home | अपराध विश्लेषण प्रणाली{% endblock %}
+{% block page_title %}Crime Analytics & Citizen Safety System{% endblock %}
+
+{% block content %}
+<!-- HERO -->
+<div class="home-hero">
+  <h1>Crime Analytics &amp; Citizen Safety<br>Information System</h1>
+  <div class="title-hi">अपराध विश्लेषण एवं नागरिक सुरक्षा सूचना प्रणाली</div>
+  <p>A data-driven platform developed for governance decision-making and public awareness. Analyzing crime patterns across 30+ Indian cities using NCRB-aligned datasets.</p>
+  <p style="font-size:0.78rem;color:var(--text-dim);margin-top:4px;">भारत के प्रमुख शहरों में अपराध के पैटर्न का विश्लेषण करने वाला डेटा-संचालित मंच</p>
+  <div class="hero-badges">
+    <span class="badge blue">📊 40,000+ Records</span>
+    <span class="badge violet">🏙️ 30+ Cities</span>
+    <span class="badge green">✅ Real Dataset</span>
+    <span class="badge rose">👩 Women Safety Focus</span>
+  </div>
+</div>
+
+<!-- KPI CARDS -->
+<div class="kpi-grid" id="kpiGrid">
+  <div class="kpi-card blue"><div class="kpi-icon">🔍</div><div class="kpi-value" id="kpiTotal">—</div><div class="kpi-label-en">Total Crimes Analyzed</div><div class="kpi-label-hi">कुल अपराध विश्लेषण</div></div>
+  <div class="kpi-card green"><div class="kpi-icon">✅</div><div class="kpi-value" id="kpiClosed">—</div><div class="kpi-label-en">Case Closure Rate</div><div class="kpi-label-hi">मामला समापन दर</div><div class="kpi-sub" id="kpiClosedSub"></div></div>
+  <div class="kpi-card violet"><div class="kpi-icon">🏙️</div><div class="kpi-value" id="kpiCities">—</div><div class="kpi-label-en">Cities Covered</div><div class="kpi-label-hi">कवर किए गए शहर</div></div>
+  <div class="kpi-card rose"><div class="kpi-icon">👩</div><div class="kpi-value" id="kpiWomen">—</div><div class="kpi-label-en">Crimes Against Women</div><div class="kpi-label-hi">महिलाओं के विरुद्ध अपराध</div><div class="kpi-sub" id="kpiWomenSub"></div></div>
+  <div class="kpi-card amber"><div class="kpi-icon">⚠️</div><div class="kpi-value" id="kpiTopCity">—</div><div class="kpi-label-en">Highest Crime City</div><div class="kpi-label-hi">सर्वाधिक अपराध वाला शहर</div></div>
+  <div class="kpi-card blue"><div class="kpi-icon">📋</div><div class="kpi-value" id="kpiTopCrime">—</div><div class="kpi-label-en">Most Common Crime</div><div class="kpi-label-hi">सबसे आम अपराध</div></div>
+</div>
+
+<!-- QUICK LINKS -->
+<div class="section-title">Explore Sections <span class="hi-label">अनुभाग खोजें</span></div>
+<div class="quick-links">
+  <a href="/dashboard" class="quick-link blue">
+    <div class="ql-icon">📊</div>
+    <div class="ql-en">Crime Dashboard</div>
+    <div class="ql-hi">अपराध डैशबोर्ड</div>
+    <div class="ql-desc">Interactive charts, city-wise analysis, trend graphs and crime domain breakdown</div>
+  </a>
+  <a href="/women" class="quick-link rose">
+    <div class="ql-icon">👩‍⚖️</div>
+    <div class="ql-en">Women Safety</div>
+    <div class="ql-hi">महिला सुरक्षा</div>
+    <div class="ql-desc">Dedicated analysis of crimes against women — Sexual Assault, Domestic Violence &amp; more</div>
+  </a>
+  <a href="/helpline" class="quick-link green">
+    <div class="ql-icon">📞</div>
+    <div class="ql-en">Helpline Directory</div>
+    <div class="ql-hi">हेल्पलाइन निर्देशिका</div>
+    <div class="ql-desc">National emergency numbers &amp; city-specific police contacts — always accessible</div>
+  </a>
+  <a href="/legal" class="quick-link violet">
+    <div class="ql-icon">⚖️</div>
+    <div class="ql-en">Legal Awareness</div>
+    <div class="ql-hi">कानूनी जागरूकता</div>
+    <div class="ql-desc">IPC sections, punishments, and legal information for 20+ crime types</div>
+  </a>
+</div>
+
+<!-- ABOUT SECTION -->
+<div class="card mb-20" style="margin-top:28px;">
+  <div class="card-header">
+    <div>
+      <div class="card-title">About This System <span style="font-size:0.75rem;color:var(--text-dim);">/ इस प्रणाली के बारे में</span></div>
+    </div>
+    <span class="tag blue">Gov Initiative</span>
+  </div>
+  <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.7;margin-bottom:12px;">
+    The <strong style="color:var(--text)">Crime Analytics and Citizen Safety Information System (CACSIS)</strong> is developed as part of a Government of India initiative to transform raw crime data into actionable insights. The platform supports data-driven governance and public safety awareness.
+  </p>
+  <p style="font-size:0.82rem;color:var(--text-dim);line-height:1.6;">
+    यह प्रणाली भारत सरकार की पहल के तहत विकसित की गई है, जो कच्चे अपराध डेटा को उपयोगी जानकारी में बदलती है। मंच डेटा-आधारित शासन और सार्वजनिक सुरक्षा जागरूकता का समर्थन करता है।
+  </p>
+  <div style="display:flex;gap:16px;margin-top:20px;flex-wrap:wrap;">
+    <div style="flex:1;min-width:140px;text-align:center;background:var(--blue-dim);border-radius:8px;padding:14px;">
+      <div style="font-size:1.4rem;font-weight:800;color:var(--blue)" id="kpiYearRange">2020–2022</div>
+      <div style="font-size:0.72rem;color:var(--text-dim);margin-top:4px;">Data Coverage / डेटा कवरेज</div>
+    </div>
+    <div style="flex:1;min-width:140px;text-align:center;background:var(--violet-dim);border-radius:8px;padding:14px;">
+      <div style="font-size:1.4rem;font-weight:800;color:var(--violet)">NCRB</div>
+      <div style="font-size:0.72rem;color:var(--text-dim);margin-top:4px;">Data Source / डेटा स्रोत</div>
+    </div>
+    <div style="flex:1;min-width:140px;text-align:center;background:var(--green-dim);border-radius:8px;padding:14px;">
+      <div style="font-size:1.4rem;font-weight:800;color:var(--green)">25+</div>
+      <div style="font-size:0.72rem;color:var(--text-dim);margin-top:4px;">Crime Types / अपराध प्रकार</div>
+    </div>
+    <div style="flex:1;min-width:140px;text-align:center;background:var(--rose-dim);border-radius:8px;padding:14px;">
+      <div style="font-size:1.4rem;font-weight:800;color:var(--rose)" id="kpiViolent">—</div>
+      <div style="font-size:0.72rem;color:var(--text-dim);margin-top:4px;">Violent Crimes / हिंसक अपराध</div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+{% endblock %}

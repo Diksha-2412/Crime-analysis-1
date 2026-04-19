@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block title %}Crime Dashboard | अपराध डैशबोर्ड – CACSIS{% endblock %}
+{% block page_title %}Crime Analytics Dashboard | अपराध डैशबोर्ड{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <h1>Crime Analytics Dashboard</h1>
+  <div class="page-hi">अपराध विश्लेषण डैशबोर्ड</div>
+  <p>Comprehensive city-wise crime analysis with interactive filters. Select a city to drill down into detailed statistics.</p>
+</div>
+
+<!-- KPI ROW -->
+<div class="kpi-grid" id="dashKpiGrid" style="grid-template-columns:repeat(4,1fr);margin-bottom:24px;">
+  <div class="kpi-card blue">
+    <div class="kpi-icon">📁</div>
+    <div class="kpi-value" id="dkpiTotal">—</div>
+    <div class="kpi-label-en">Total Crimes</div><div class="kpi-label-hi">कुल अपराध</div>
+  </div>
+  <div class="kpi-card rose">
+    <div class="kpi-icon">💥</div>
+    <div class="kpi-value" id="dkpiViolent">—</div>
+    <div class="kpi-label-en">Violent Crimes</div><div class="kpi-label-hi">हिंसक अपराध</div>
+  </div>
+  <div class="kpi-card green">
+    <div class="kpi-icon">🔒</div>
+    <div class="kpi-value" id="dkpiClosedRate">—</div>
+    <div class="kpi-label-en">Cases Solved</div><div class="kpi-label-hi">सुलझाए गए मामले</div>
+  </div>
+  <div class="kpi-card amber">
+    <div class="kpi-icon">🏷️</div>
+    <div class="kpi-value" id="dkpiTopCrime" style="font-size:1rem;">—</div>
+    <div class="kpi-label-en">Top Crime Type</div><div class="kpi-label-hi">मुख्य अपराध</div>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar mb-20">
+  <div class="filter-group">
+    <label class="filter-label">City / शहर</label>
+    <select class="filter-select" id="cityFilter">
+      <option value="All">All Cities / सभी शहर</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label class="filter-label">Crime Type / अपराध प्रकार</label>
+    <select class="filter-select" id="crimeTypeFilter">
+      <option value="All">All Types / सभी प्रकार</option>
+    </select>
+  </div>
+  <button class="filter-btn" id="applyFilters">Apply / लागू करें</button>
+  <button class="filter-btn" id="resetFilters" style="background:var(--surface);border:1px solid var(--border);color:var(--text-muted);">Reset / रीसेट</button>
+</div>
+
+<!-- ROW 1: City Bar + Crime Donut -->
+<div class="row-2 mb-20">
+  <div class="card">
+    <div class="card-header">
+      <div><div class="card-title">Crime by City (Top 15)</div><div class="card-title-hi">शहर अनुसार अपराध</div></div>
+      <span class="tag blue">Bar Chart</span>
+    </div>
+    <div class="chart-wrap" style="height:320px"><canvas id="cityBarChart"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div><div class="card-title">Crime Type Distribution</div><div class="card-title-hi">अपराध प्रकार वितरण</div></div>
+      <span class="tag violet">Donut</span>
+    </div>
+    <div class="chart-wrap" style="height:320px"><canvas id="crimeDonutChart"></canvas></div>
+  </div>
+</div>
+
+<!-- ROW 2: Year Trend + Crime Domain Pie -->
+<div class="row-3 mb-20">
+  <div class="card">
+    <div class="card-header">
+      <div><div class="card-title">Year-wise Crime Trend</div><div class="card-title-hi">वार्षिक अपराध प्रवृत्ति</div></div>
+      <span class="tag green">Line Chart</span>
+    </div>
+    <div class="chart-wrap" style="height:260px"><canvas id="yearTrendChart"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div><div class="card-title">Crime Domain</div><div class="card-title-hi">अपराध श्रेणी</div></div>
+      <span class="tag amber">Pie</span>
+    </div>
+    <div class="chart-wrap" style="height:260px"><canvas id="domainPieChart"></canvas></div>
+  </div>
+</div>
+
+<!-- ROW 3: Monthly Trend + Weapons -->
+<div class="row-2 mb-20">
+  <div class="card">
+    <div class="card-header">
+      <div><div class="card-title">Monthly Crime Pattern</div><div class="card-title-hi">मासिक अपराध पैटर्न</div></div>
+      <span class="tag blue">Bar Chart</span>
+    </div>
+    <div class="chart-wrap" style="height:250px"><canvas id="monthlyBarChart"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div><div class="card-title">Weapons Used</div><div class="card-title-hi">प्रयुक्त हथियार</div></div>
+      <span class="tag rose">Bar Chart</span>
+    </div>
+    <div class="chart-wrap" style="height:250px"><canvas id="weaponChart"></canvas></div>
+  </div>
+</div>
+
+<!-- ROW 4: Hourly Heatmap + Case Closure by City -->
+<div class="row-2 mb-20">
+  <div class="card">
+    <div class="card-header">
+      <div><div class="card-title">Crimes by Hour of Day</div><div class="card-title-hi">दिन के घंटे अनुसार अपराध</div></div>
+      <span class="tag violet">Area Chart</span>
+    </div>
+    <div class="chart-wrap" style="height:220px"><canvas id="hourlyChart"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div><div class="card-title">Case Closure Rate by City</div><div class="card-title-hi">शहर अनुसार मामला समापन दर</div></div>
+      <span class="tag green">Horizontal Bar</span>
+    </div>
+    <div class="chart-wrap" style="height:220px"><canvas id="closureChart"></canvas></div>
+  </div>
+</div>
+
+<!-- TOP CRIMES TABLE -->
+<div class="card">
+  <div class="card-header">
+    <div><div class="card-title">Top Crimes Breakdown</div><div class="card-title-hi">प्रमुख अपराध विवरण</div></div>
+    <span class="tag blue">Table</span>
+  </div>
+  <div class="data-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Crime Type / अपराध प्रकार</th>
+          <th>Count / संख्या</th>
+          <th>Share / हिस्सेदारी</th>
+          <th>Prevalence</th>
+        </tr>
+      </thead>
+      <tbody id="crimeTableBody">
+        <tr><td colspan="5" style="text-align:center;color:var(--text-dim);padding:30px">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static',filename='js/dashboard.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="description" content="Crime Analytics and Citizen Safety Information System – Government of India"/>
+  <title>{% block title %}CACSIS – Crime Analytics{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <!-- ── SIDEBAR ─────────────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="gov-emblem">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Emblem_of_India.svg/60px-Emblem_of_India.svg.png" alt="GoI Emblem" onerror="this.style.display='none'"/>
+      </div>
+      <div class="brand-text">
+        <span class="brand-en">CACSIS</span>
+        <span class="brand-hi">अपराध विश्लेषण प्रणाली</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="{{ url_for('index') }}"     class="nav-item {% if request.endpoint=='index' %}active{% endif %}">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-en">Home</span>
+        <span class="nav-hi">होम</span>
+      </a>
+      <a href="{{ url_for('dashboard') }}" class="nav-item {% if request.endpoint=='dashboard' %}active{% endif %}">
+        <span class="nav-icon">📊</span>
+        <span class="nav-en">Crime Dashboard</span>
+        <span class="nav-hi">अपराध डैशबोर्ड</span>
+      </a>
+      <a href="{{ url_for('women') }}"     class="nav-item {% if request.endpoint=='women' %}active{% endif %}">
+        <span class="nav-icon">👩</span>
+        <span class="nav-en">Women Safety</span>
+        <span class="nav-hi">महिला सुरक्षा</span>
+      </a>
+      <a href="{{ url_for('helpline') }}"  class="nav-item {% if request.endpoint=='helpline' %}active{% endif %}">
+        <span class="nav-icon">📞</span>
+        <span class="nav-en">Helplines</span>
+        <span class="nav-hi">हेल्पलाइन</span>
+      </a>
+      <a href="{{ url_for('legal') }}"     class="nav-item {% if request.endpoint=='legal' %}active{% endif %}">
+        <span class="nav-icon">⚖️</span>
+        <span class="nav-en">Legal Info</span>
+        <span class="nav-hi">कानूनी जानकारी</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <p class="footer-label-en">Government of India Initiative</p>
+      <p class="footer-label-hi">भारत सरकार की पहल</p>
+    </div>
+  </aside>
+
+  <!-- ── TOPBAR ──────────────────────────────────────────────────── -->
+  <div class="topbar">
+    <button class="hamburger" id="hamburger" aria-label="Toggle Menu">&#9776;</button>
+    <div class="topbar-title">{% block page_title %}Crime Analytics{% endblock %}</div>
+    <div class="topbar-meta">
+      <span class="live-badge">● LIVE DATA</span>
+      <span class="data-note">Data: 2020–2022 | NCRB</span>
+    </div>
+  </div>
+
+  <!-- ── MAIN CONTENT ────────────────────────────────────────────── -->
+  <main class="main-content" id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const sidebar   = document.getElementById('sidebar');
+    const main      = document.getElementById('main');
+    hamburger.addEventListener('click', () => {
+      sidebar.classList.toggle('collapsed');
+      main.classList.toggle('expanded');
+    });
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

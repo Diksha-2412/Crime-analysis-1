@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Helpline Directory | हेल्पलाइन निर्देशिका – CACSIS{% endblock %}
+{% block page_title %}Citizen Helpline Directory | नागरिक हेल्पलाइन निर्देशिका{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <h1>Citizen Helpline Directory</h1>
+  <div class="page-hi">नागरिक हेल्पलाइन निर्देशिका</div>
+  <p>Emergency contacts for every situation — national numbers and city-specific police helplines. Save these numbers for immediate assistance.</p>
+  <p style="font-size:0.78rem;color:var(--rose);margin-top:4px;font-weight:600;">⚠️ In an emergency, always call 112 first. / आपातकाल में सबसे पहले 112 डायल करें।</p>
+</div>
+
+<!-- CITY FILTER -->
+<div class="filter-bar mb-20">
+  <div class="filter-group">
+    <label class="filter-label">Search by City / शहर खोजें</label>
+    <select class="filter-select" id="hlCityFilter" style="min-width:200px;">
+      <option value="All">All Cities / सभी शहर</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <label class="filter-label">Search Number</label>
+    <input class="filter-input" type="text" id="hlSearchInput" placeholder="Search name or number…" style="min-width:200px;"/>
+  </div>
+</div>
+
+<!-- NATIONAL EMERGENCY NUMBERS -->
+<div class="section-title">National Emergency Helplines <span class="hi-label">राष्ट्रीय आपदा हेल्पलाइन</span></div>
+<div class="hl-national-grid" id="nationalGrid">
+  <div class="loading"><div class="spinner"></div><span>Loading…</span></div>
+</div>
+
+<!-- CITY SPECIFIC -->
+<div class="section-title" id="cityHlTitle" style="display:none;">City Helplines <span class="hi-label" id="cityHlHi">शहर की हेल्पलाइन</span></div>
+<div class="hl-city-grid" id="cityGrid"></div>
+
+<!-- SAFETY INFO -->
+<div class="card" style="margin-top:28px;background:linear-gradient(135deg,rgba(244,63,94,0.06),rgba(59,130,246,0.04));border-color:rgba(244,63,94,0.15);">
+  <div class="card-header">
+    <div><div class="card-title" style="color:var(--rose);">What to do in an Emergency?</div><div class="card-title-hi">आपातकाल में क्या करें?</div></div>
+    <span class="tag rose">Guide / मार्गदर्शिका</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:8px;">
+    <div style="padding:4px 0;">
+      <div style="font-size:1.2rem;margin-bottom:6px;">1️⃣</div>
+      <div style="font-size:0.85rem;font-weight:700;color:var(--text);">Stay Calm / शांत रहें</div>
+      <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;line-height:1.5;">Take a deep breath and assess the situation before acting. / कार्रवाई से पहले स्थिति का आकलन करें।</div>
+    </div>
+    <div style="padding:4px 0;">
+      <div style="font-size:1.2rem;margin-bottom:6px;">2️⃣</div>
+      <div style="font-size:0.85rem;font-weight:700;color:var(--text);">Call 112 / 112 डायल करें</div>
+      <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;line-height:1.5;">India's single emergency number for Police, Fire & Ambulance. / पुलिस, अग्निशमन और एम्बुलेंस के लिए।</div>
+    </div>
+    <div style="padding:4px 0;">
+      <div style="font-size:1.2rem;margin-bottom:6px;">3️⃣</div>
+      <div style="font-size:0.85rem;font-weight:700;color:var(--text);">Give Your Location / स्थान बताएं</div>
+      <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;line-height:1.5;">Clearly state your address or nearest landmark. / अपना पता या नजदीकी लैंडमार्क स्पष्ट रूप से बताएं।</div>
+    </div>
+    <div style="padding:4px 0;">
+      <div style="font-size:1.2rem;margin-bottom:6px;">4️⃣</div>
+      <div style="font-size:0.85rem;font-weight:700;color:var(--text);">Document & Report / दस्तावेज़ीकरण</div>
+      <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;line-height:1.5;">Try to document evidence (photos, videos) if safe to do so. / सुरक्षित हो तो साक्ष्य (फोटो, वीडियो) एकत्र करें।</div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static',filename='js/helpline.js') }}"></script>
+{% endblock %}

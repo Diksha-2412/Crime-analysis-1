@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Legal Awareness | कानूनी जागरूकता – CACSIS{% endblock %}
+{% block page_title %}Legal Awareness | कानूनी जागरूकता{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <h1>Legal Awareness & IPC Guide</h1>
+  <div class="page-hi">कानूनी जागरूकता एवं IPC गाइड</div>
+  <p>Understand crime classifications, relevant IPC sections, punishments, and legal provisions for 20+ crime types. Empowering citizens with legal knowledge.</p>
+</div>
+
+<!-- SEARCH + CATEGORY FILTER -->
+<div class="legal-search-bar mb-20">
+  <input type="text" id="legalSearch" placeholder="🔍 Search crime or IPC section… / अपराध या IPC धारा खोजें…"/>
+  <select id="legalCategoryFilter">
+    <option value="All">All Categories / सभी श्रेणियां</option>
+    <option value="Violent">Violent / हिंसक</option>
+    <option value="Property">Property / संपत्ति</option>
+    <option value="Economic">Economic / आर्थिक</option>
+    <option value="Cyber">Cyber / साइबर</option>
+    <option value="Drug">Drug / नशीले पदार्थ</option>
+    <option value="Weapons">Weapons / हथियार</option>
+    <option value="Traffic">Traffic / यातायात</option>
+    <option value="Public Order">Public Order / सार्वजनिक व्यवस्था</option>
+  </select>
+</div>
+
+<!-- CATEGORY TABS -->
+<div class="category-tabs mb-20" id="catTabs">
+  <button class="cat-tab active" data-cat="All">All / सभी</button>
+  <button class="cat-tab" data-cat="Violent">⚡ Violent / हिंसक</button>
+  <button class="cat-tab" data-cat="Property">🏠 Property / संपत्ति</button>
+  <button class="cat-tab" data-cat="Economic">💰 Economic / आर्थिक</button>
+  <button class="cat-tab" data-cat="Cyber">💻 Cyber / साइबर</button>
+  <button class="cat-tab" data-cat="Drug">💊 Drug / नशा</button>
+  <button class="cat-tab" data-cat="Weapons">🔫 Weapons / हथियार</button>
+  <button class="cat-tab" data-cat="Traffic">🚗 Traffic / यातायात</button>
+</div>
+
+<!-- STATS ROW -->
+<div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
+  <div style="background:var(--blue-dim);border:1px solid rgba(59,130,246,0.2);border-radius:8px;padding:10px 18px;display:flex;align-items:center;gap:8px;">
+    <span style="font-size:1.2rem;">📋</span>
+    <div><div style="font-size:0.78rem;font-weight:700;color:var(--blue)" id="legalCount">21 Sections</div><div style="font-size:0.65rem;color:var(--text-dim);">IPC Provisions</div></div>
+  </div>
+  <div style="background:var(--rose-dim);border:1px solid rgba(244,63,94,0.2);border-radius:8px;padding:10px 18px;display:flex;align-items:center;gap:8px;">
+    <span style="font-size:1.2rem;">⚖️</span>
+    <div><div style="font-size:0.78rem;font-weight:700;color:var(--rose)">Non-Bailable</div><div style="font-size:0.65rem;color:var(--text-dim);">Most violent crimes</div></div>
+  </div>
+  <div style="background:var(--green-dim);border:1px solid rgba(16,185,129,0.2);border-radius:8px;padding:10px 18px;display:flex;align-items:center;gap:8px;">
+    <span style="font-size:1.2rem;">📞</span>
+    <div><div style="font-size:0.78rem;font-weight:700;color:var(--green)">FIR Mandatory</div><div style="font-size:0.65rem;color:var(--text-dim);">For cognizable offences</div></div>
+  </div>
+</div>
+
+<!-- LEGAL CARDS GRID -->
+<div class="legal-grid" id="legalGrid">
+  <div class="loading"><div class="spinner"></div><span>Loading legal data…</span></div>
+</div>
+
+<!-- DISCLAIMER -->
+<div style="margin-top:28px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 22px;">
+  <div style="font-size:0.8rem;font-weight:700;color:var(--amber);margin-bottom:6px;">⚠️ Legal Disclaimer / कानूनी अस्वीकरण</div>
+  <p style="font-size:0.75rem;color:var(--text-dim);line-height:1.6;">
+    The information provided here is for general awareness purposes only and does not constitute legal advice. For specific legal matters, please consult a qualified legal professional or visit your nearest district court. Laws may be amended; always refer to the latest version of the Act.
+  </p>
+  <p style="font-size:0.72rem;color:var(--text-dim);margin-top:8px;line-height:1.5;">
+    यहां दी गई जानकारी केवल सामान्य जागरूकता के लिए है और यह कानूनी सलाह नहीं है। विशिष्ट कानूनी मामलों के लिए कृपया किसी योग्य कानूनी पेशेवर से परामर्श करें या अपने निकटतम जिला न्यायालय में जाएं।
+  </p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static',filename='js/legal.js') }}"></script>
+{% endblock %}
